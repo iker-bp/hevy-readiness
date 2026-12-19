@@ -104,7 +104,13 @@ export default async function HomePage({
 
       <footer className="mt-12 border-t border-zinc-900 pt-6 text-center text-xs text-zinc-500">
         Hevy Readiness es una companion app no oficial para Hevy. No está afiliada,
-        patrocinada ni respaldada oficialmente por Hevy.
+        patrocinada ni respaldada oficialmente por Hevy.{" "}
+        <a
+          href="/privacy"
+          className="text-zinc-400 underline decoration-zinc-700 underline-offset-2 transition hover:text-zinc-200"
+        >
+          Privacy Policy
+        </a>
       </footer>
     </main>
   );
