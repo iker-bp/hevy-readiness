@@ -27,6 +27,7 @@ interface ShareCardModalProps {
 export function ShareCardModal({ open, onClose, summary, user }: ShareCardModalProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [downloading, setDownloading] = useState(false);
+  const [imgError, setImgError] = useState(false);
 
   if (!open) return null;
 
@@ -71,17 +72,18 @@ export function ShareCardModal({ open, onClose, summary, user }: ShareCardModalP
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              {user?.profilePic ? (
+              {user?.profilePic && !imgError ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={user.profilePic}
                   alt={user.username}
                   className="h-10 w-10 rounded-full border border-zinc-700 object-cover"
                   crossOrigin="anonymous"
+                  onError={() => setImgError(true)}
                 />
               ) : (
                 <div className="flex h-10 w-10 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/10 text-sm font-bold text-emerald-300">
-                  {(user?.username ?? "HR").slice(0, 2).toUpperCase()}
+                  {(user?.username ?? "HR").charAt(0).toUpperCase()}
                 </div>
               )}
               <div>
